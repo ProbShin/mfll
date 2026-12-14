@@ -10,7 +10,7 @@ import config
 class RobotDrive:
     """Wraps the two drive motors in a gyro-assisted DriveBase."""
 
-    def __init__(self):
+    def __init__(self, use_gyro=True):
         self.left = Motor(
             config.LEFT_DRIVE_PORT, config.LEFT_DRIVE_DIRECTION
         )
@@ -29,23 +29,35 @@ class RobotDrive:
             turn_rate=config.TURN_RATE,
             turn_acceleration=config.TURN_ACCELERATION,
         )
-        self.base.use_gyro(True)
+        self.base.use_gyro(use_gyro)
 
-    def straight(self, distance_mm, then=Stop.HOLD, wait=True):
+    def straight(self, distance_mm, then=Stop.HOLD, wait=True,
+                 speed=None, acceleration=None):
         """Drive straight for distance_mm (positive = forward).
 
         Use then=Stop.HOLD to actively hold position after the move,
         Stop.BRAKE to brake passively, or Stop.COAST to let the wheels roll
         on. Use wait=False to continue the program while the robot moves.
+
+        speed (mm/s) and acceleration (mm/s^2, or a (accel, decel) tuple)
+        override the values from config.py for THIS move only. Pass them
+        explicitly on every call so no state leaks into the next move.
         """
+        self.base.settings(straight_speed=speed,
+                           straight_acceleration=acceleration)
         self.base.straight(distance_mm, then=then, wait=wait)
 
-    def turn(self, angle_deg, then=Stop.HOLD, wait=True, absolute=False):
+    def turn(self, angle_deg, then=Stop.HOLD, wait=True, absolute=False,
+             rate=None, acceleration=None):
         """Turn in place. Positive = clockwise viewed from above.
 
         With absolute=False, the robot turns *by* angle_deg. With
         absolute=True, it turns *to* that absolute heading (0 = start).
+
+        rate (deg/s) and acceleration (deg/s^2, or a (accel, decel) tuple)
+        override the values from config.py for THIS turn only.
         """
+        self.base.settings(turn_rate=rate, turn_acceleration=acceleration)
         self.base.turn(angle_deg, then=then, wait=wait, absolute=absolute)
 
     def turn_to(self, heading_deg, then=Stop.HOLD, wait=True):

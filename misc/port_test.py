@@ -16,6 +16,9 @@ import config
 hub = PrimeHub(
     top_side=config.HUB_TOP_SIDE, front_side=config.HUB_FRONT_SIDE
 )
+# The center button is used to cycle devices, so use the side Bluetooth
+# button as the program stop button instead.
+hub.system.set_stop_button(Button.BLUETOOTH)
 
 devices = [
     ("Left drive", Motor(config.LEFT_DRIVE_PORT, config.LEFT_DRIVE_DIRECTION), 180),
