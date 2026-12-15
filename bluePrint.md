@@ -44,5 +44,17 @@ the menu starts, LEFT/RIGHT navigate runs. No flashing is used.
 - `b` = Task 2 alone
 
 ---
+
+## 3. Code organization
+
+**Conclusion:** The project will be created with the following files:
+
+- `main.py`     # menu and run dispatch
+- `config.py.`  # constants and shared values
+- `robot.py`    # shared hardware objects
+- `runs.py`.    # run definitions
+- `missions.py` # task and grouped-task functions
+
+---
 ---
 
