@@ -1,7 +1,20 @@
 # MFLL FLL SPIKE Prime Robot (Pybricks)
 
-Python project for a FIRST LEGO League Challenge robot built on the LEGO
-SPIKE Prime hub, programmed with Pybricks.
+FIRST LEGO League Challenge robot built on the LEGO SPIKE Prime hub and
+programmed with Pybricks.
+
+## Status
+
+Design decisions are recorded in [bluePrint.md](bluePrint.md). The following
+files are planned but not created yet:
+
+- `main.py` — menu and run dispatch
+- `config.py` — constants and shared values
+- `robot.py` — shared hardware objects
+- `runs.py` — run definitions
+- `missions.py` — task and grouped-task functions
+
+Earlier exploratory code has been moved to `misc/`.
 
 ## Hardware map
 
@@ -15,31 +28,16 @@ SPIKE Prime hub, programmed with Pybricks.
 | Sensor 2 | D | color sensor (planned, not yet mounted) |
 
 Hub orientation: light matrix up, and the A/C/E port side is the robot's
-front. In Pybricks terms this is encoded in `config.py` as
-`PrimeHub(top_side=Axis.Z, front_side=Axis.Y)` (verify with `port_test.py`).
+front. This will be encoded in `config.py` as
+`PrimeHub(top_side=Axis.Z, front_side=Axis.Y)`.
 
-## Files
+## Tools
 
-- `config.py` — every robot-specific number (ports, directions, geometry,
-  speeds, arm angles).
-- `drive.py` — straight/turn helpers built on Pybricks `DriveBase`.
-- `arms.py` — left and right arm helpers.
-- `port_test.py` — identify each motor and confirm direction signs.
-- `calibrate.py` — measure wheel diameter and axle track.
+- `pb` — project-local wrapper for `pybricksdev`. Defaults to hub
+  **BergBergBerg**; override with `--name`.
 
-## Getting started
+```bash
+./pb run ble misc/button_test.py
+```
 
-1. Install Pybricks firmware on the SPIKE Prime hub from
-   https://code.pybricks.com (Chrome or Edge, USB cable for first install).
-2. Create a new project in Pybricks Code and add these files, or use the
-   Pybricks CLI (`pybricksdev`) to run them from this folder.
-3. Run `port_test.py` first and fix the `*_DIRECTION` values in `config.py`
-   so every motor moves the way you expect.
-4. Run `calibrate.py` and put the measured values into `config.py`.
-
-## Note on multiple files
-
-Pybricks supports multiple `.py` files and normal `import` statements. All
-files in a project are downloaded to the hub as one program. Keep imports
-absolute (`import config`, `from drive import RobotDrive`); relative imports
-are not supported in MicroPython.
+- `.venv` — isolated Python 3.12 environment with `pybricksdev` installed.
